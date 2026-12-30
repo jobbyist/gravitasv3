@@ -18,7 +18,7 @@ export const Route = createFileRoute("/portfolio")({
     pageHead({
       title: "Portfolio",
       description:
-        "Ventures Gravitas owns and operates, and digital systems built for clients: SkinLabs®, Puntr, Klymb, Jobbyist, LOUDMOUF™ and Cannaplug.",
+        "Ventures Gravitas owns and operates, Studio media IP, and Client Digital Systems: SkinLabs®, Puntr, Klymb, Broke Park, MindFlo, Jobbyist, LOUDMOUF™ and Cannaplug.",
       path: "/portfolio",
       jsonLd: [
         breadcrumbJsonLd([
@@ -39,7 +39,7 @@ function PortfolioPage() {
       <PageHero
         eyebrow="Portfolio"
         title="What we’ve built, and who it belongs to."
-        lede="Our own ventures sit next to systems we built for clients. For client work, the client owns the brand and the business; we say exactly what Gravitas built."
+        lede="Our own ventures and Studio media sit next to Client Digital Systems we built under Origin. For client work, the client owns the brand and the business; we say exactly what Gravitas built. Building what comes next. Now."
       />
       <Section>
         <div role="tablist" aria-label="Filter projects" className="mb-8 flex flex-wrap gap-2">
@@ -103,8 +103,8 @@ function PortfolioPage() {
           ))}
         </div>
         <div className="mt-12 flex flex-wrap gap-4">
-          <Link to="/contact" className={buttonStyles.primary}>
-            Hire Gravitas
+          <Link to="/origin" className={buttonStyles.primary}>
+            Client Digital Systems
           </Link>
           <Link to="/contact" className={buttonStyles.secondary}>
             Book a Consultation

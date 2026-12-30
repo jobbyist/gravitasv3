@@ -13,6 +13,10 @@ import { cn } from "@/lib/utils";
  * Tones:  "light"  silver gradient, for dark backgrounds (default)
  *         "dark"   flat near-black, for white backgrounds
  *         "mono"   flat currentColor, for favicons and one-colour print
+ *
+ * Standalone SVG/PNG masters for the explainer video pipeline live in
+ * `/public/brand/` and are listed in `@/lib/brand-assets`. Navbar and footer
+ * keep using this React lockup so those surfaces stay unchanged.
  */
 
 export const EMBLEM_PATHS = [

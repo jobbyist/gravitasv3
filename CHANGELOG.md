@@ -2,6 +2,14 @@
 
 All notable changes to GRAVITAS.WTF. Dates are SAST.
 
+## Studio / Origin architecture — 2026-12-30
+
+### Changed
+- **Studio** is now the AI content, media and visual production engine: Broke Park, MindFlo / Flotjie’s Collection, and high-fidelity visuals.
+- **Origin** is the upcoming arena.ai-style AI coding tool and the umbrella for AI-powered products and Client Digital Systems (the former Studio services 01–06).
+- Home, Portfolio, About, navigation and footer copy follow that split. The existing Gravitas logo lockup is reused on Studio, Origin and the explainer section; standalone `/public/brand/` files remain the video-pipeline masters.
+- Origin’s page-level coming-soon badge now applies only to the coding tool. Client Digital Systems stay available to request. Origin is listed once in primary navigation.
+
 ## [Prompt 01] Rebrand, platform foundation and auth — 2026-11-14
 
 ### Added

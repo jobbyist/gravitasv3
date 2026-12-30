@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 
 import planetImg from "@/assets/planet.jpg";
 import podcastImg from "@/assets/podcast.jpg";
+import { Emblem } from "@/components/brand/logo";
 import { buttonStyles } from "@/components/site/page-shell";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { formatDate, type ArticleSummary } from "@/lib/dispatch";
@@ -10,7 +11,6 @@ import { brand, contact } from "@/lib/site";
 import {
   ArrowRightIcon,
   CodeIcon,
-  CpuIcon,
   LayersIcon,
   MessageCircleIcon,
   PlayIcon,
@@ -46,13 +46,17 @@ export function Hero() {
             <span className="text-accent-gradient">Until they do.</span>
           </h1>
           <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground">
-            We combine artificial intelligence, creative thinking and engineering to turn ambitious
-            ideas into products, platforms and ventures that move things forward.
+            Studio makes the media. Origin builds the products and client systems. We combine
+            artificial intelligence, creative thinking and engineering to turn ambitious ideas into
+            work that moves things forward.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-6">
             <Link to="/studio" className={buttonStyles.primary}>
               Explore the Studio
               <ArrowRightIcon className="text-base" />
+            </Link>
+            <Link to="/origin" className={buttonStyles.secondary}>
+              Origin
             </Link>
             <a
               href="#podcast"
@@ -115,17 +119,20 @@ const offerings = [
   {
     icon: LayersIcon,
     title: "Studio",
-    desc: "We design, build and run intelligent digital systems for businesses: websites, apps, dashboards, automation and AI assistants.",
+    to: "/studio" as const,
+    desc: "Our AI content, media and visual production engine: Broke Park, MindFlo and Flotjie’s Collection, plus high-fidelity campaign and brand assets.",
   },
   {
     icon: SparklesIcon,
-    title: "Ventures",
-    desc: "We build and operate our own AI-enabled products, from skincare intelligence to sports and financial insight.",
+    title: "Origin",
+    to: "/origin" as const,
+    desc: "The umbrella for AI-powered products and Client Digital Systems, plus an upcoming arena.ai-style coding tool.",
   },
   {
-    icon: CpuIcon,
-    title: "Infrastructure",
-    desc: "Shared foundations (auth, payments, content and automation) mean every new project starts from a stronger base.",
+    icon: CodeIcon,
+    title: "Ventures",
+    to: "/portfolio" as const,
+    desc: "Products we own and operate, from skincare intelligence to sports, finance and the media IP Studio produces.",
   },
 ];
 
@@ -135,16 +142,20 @@ export function WhatWeDoSection() {
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionIntro
           eyebrow="What we do"
-          title="A studio that builds for clients and for itself."
+          title="Studio makes the work. Origin ships the systems."
           link={{ label: "Inside the Studio", to: "/studio" }}
         />
         <div className="grid gap-4 md:grid-cols-3">
           {offerings.map((o) => (
-            <div key={o.title} className="rounded-lg border border-border bg-card p-6">
+            <Link
+              key={o.title}
+              to={o.to}
+              className="rounded-lg border border-border bg-card p-6 transition-colors hover:border-foreground/30"
+            >
               <o.icon className="text-2xl text-accent-c" />
               <h3 className="mt-5 font-display text-xl font-semibold">{o.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{o.desc}</p>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
@@ -155,13 +166,16 @@ export function WhatWeDoSection() {
 /* ------------------------------ Selected Work ------------------------------ */
 
 export function SelectedWorkSection() {
-  const selected = portfolio.filter((p) => p.ownership !== "coming-soon").slice(0, 6);
+  const selected = [
+    ...portfolio.filter((p) => p.ownership === "venture"),
+    ...portfolio.filter((p) => p.ownership === "client"),
+  ].slice(0, 6);
   return (
     <section id="work" className="scroll-mt-20 py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionIntro
           eyebrow="Selected work"
-          title="Ventures we run. Systems we’ve built."
+          title="Ventures we run. Media we make. Systems we’ve built."
           link={{ label: "View the portfolio", to: "/portfolio" }}
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -299,7 +313,8 @@ export function PodcastSection() {
           />
           <div className="p-6 md:p-10">
             <div className="flex flex-wrap items-center gap-3">
-              <p className="eyebrow">Podcast</p>
+              <Emblem className="size-8" />
+              <p className="eyebrow">Explainer · Podcast</p>
               <StatusBadge status="coming-soon" label="Season 2 · January 2027" />
             </div>
             <h2 className="mt-3 font-display text-3xl font-bold tracking-tight">
@@ -332,28 +347,34 @@ export function EcosystemSection() {
       title: "Community",
       to: "/community" as const,
       desc: "A place for founders, builders, clients and collaborators to share what’s working.",
+      badge: { status: "coming-soon" as const, label: "January 2027" },
+      dashed: true,
     },
     {
       icon: CodeIcon,
       title: "Origin",
       to: "/origin" as const,
-      desc: "An AI coding assistant from Gravitas, built on how we ship software ourselves.",
+      desc: "Client Digital Systems and AI products are open now. The arena.ai-style coding tool arrives January 2027.",
+      badge: { status: "in-development" as const, label: "Coding tool · January 2027" },
+      dashed: false,
     },
   ];
   return (
     <section id="ecosystem" className="scroll-mt-20 py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <SectionIntro eyebrow="Upcoming ecosystem" title="Coming January 2027." />
+        <SectionIntro eyebrow="Ecosystem" title="Open now, and arriving January 2027." />
         <div className="grid gap-4 md:grid-cols-2">
           {items.map((i) => (
             <Link
               key={i.title}
               to={i.to}
-              className="group rounded-lg border border-dashed border-border p-6 transition-colors hover:border-foreground/40"
+              className={`group rounded-lg border p-6 transition-colors hover:border-foreground/40 ${
+                i.dashed ? "border-dashed border-border" : "border-border bg-card"
+              }`}
             >
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-3">
                 <i.icon className="text-2xl text-muted-foreground" />
-                <StatusBadge status="coming-soon" label="January 2027" />
+                <StatusBadge status={i.badge.status} label={i.badge.label} />
               </div>
               <h3 className="mt-5 font-display text-2xl font-semibold">{i.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{i.desc}</p>

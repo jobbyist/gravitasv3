@@ -79,7 +79,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 const OG_IMAGE = "https://gravitas.wtf/og-image.png";
 const DEFAULT_TITLE = "GRAVITAS.WTF | An AI-First Venture Studio";
 const DEFAULT_DESCRIPTION =
-  "Gravitas is an AI-first venture studio building things that probably shouldn't exist. Until they do. Studio services, ventures and Dispatch, from South Africa.";
+  "Gravitas is an AI-first venture studio building things that probably shouldn't exist. Until they do. Studio media, Origin systems, ventures and Dispatch, from South Africa.";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({

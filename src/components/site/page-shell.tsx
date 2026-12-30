@@ -21,12 +21,14 @@ export function PageHero({
   title,
   lede,
   status,
+  mark,
   children,
 }: {
   eyebrow: string;
   title: ReactNode;
   lede?: ReactNode;
   status?: StatusKey;
+  mark?: ReactNode;
   children?: ReactNode;
 }) {
   return (
@@ -40,6 +42,7 @@ export function PageHero({
         }}
       />
       <div className="relative mx-auto max-w-7xl px-5 pb-14 pt-16 md:px-8 lg:pb-20 lg:pt-24">
+        {mark ? <div className="mb-6">{mark}</div> : null}
         <div className="flex flex-wrap items-center gap-3">
           <p className="eyebrow">{eyebrow}</p>
           {status ? <StatusBadge status={status} /> : null}

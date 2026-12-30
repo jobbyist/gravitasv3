@@ -9,8 +9,9 @@ export const brand = {
   positioning: "An AI-First Venture Studio",
   manifesto: "Building things that probably shouldn’t exist. Until they do.",
   tagline: "Building what comes next. Now.",
+  invitation: "Build what comes next. Now.",
   description:
-    "Gravitas is an AI-first venture studio. We combine artificial intelligence, creative thinking and engineering to turn ambitious ideas into products, platforms and ventures.",
+    "Gravitas is an AI-first venture studio. Studio produces media, content and visuals. Origin is the home of our AI products and Client Digital Systems, and our upcoming AI coding tool.",
 } as const;
 
 export const company = {
@@ -38,6 +39,7 @@ export const socials = [
 export const primaryNav = [
   { label: "Home", to: "/" },
   { label: "Studio", to: "/studio" },
+  { label: "Origin", to: "/origin" },
   { label: "Portfolio", to: "/portfolio" },
   { label: "Dispatch", to: "/dispatch" },
   { label: "About", to: "/about" },
@@ -49,12 +51,6 @@ export const ecosystemNav = [
     to: "/community",
     note: "Coming January 2027",
     description: "A place for builders, clients and collaborators.",
-  },
-  {
-    label: "Origin",
-    to: "/origin",
-    note: "Coming January 2027",
-    description: "An AI coding assistant from Gravitas.",
   },
 ] as const;
 
