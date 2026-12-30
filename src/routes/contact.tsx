@@ -65,7 +65,7 @@ function ContactPage() {
           ))}
         </dl>
         <p className="mt-8 text-xs text-muted-foreground">
-          An online project enquiry form and consultation booking are coming to the Studio soon.
+          An online project enquiry form and consultation booking are coming soon.
         </p>
       </Section>
     </PageShell>

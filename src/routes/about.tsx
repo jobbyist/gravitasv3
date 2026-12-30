@@ -9,7 +9,7 @@ export const Route = createFileRoute("/about")({
     pageHead({
       title: "About",
       description:
-        "Gravitas Industries (Pty) Ltd is an AI-first venture studio in South Africa, founded by Michael E. Chigbu. We build for clients and for ourselves.",
+        "Gravitas Industries (Pty) Ltd is an AI-first venture studio in South Africa, founded by Michael E. Chigbu. Studio makes media. Origin ships products and Client Digital Systems.",
       path: "/about",
       jsonLd: [
         organizationJsonLd,
@@ -40,9 +40,11 @@ function AboutPage() {
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
           <div className="space-y-5 text-base leading-relaxed text-muted-foreground">
             <p>
-              Gravitas runs two kinds of work under one roof. The{" "}
-              <strong className="text-foreground">Studio</strong> designs, builds and maintains
-              digital systems for businesses. Our{" "}
+              Gravitas runs three kinds of work under one roof.{" "}
+              <strong className="text-foreground">Studio</strong> is our AI content, media and
+              visual production engine, including Broke Park and MindFlo.{" "}
+              <strong className="text-foreground">Origin</strong> is our upcoming AI coding tool and
+              the umbrella for AI-powered products and Client Digital Systems. Our{" "}
               <strong className="text-foreground">ventures</strong> are products we own and operate
               ourselves, including SkinLabs®, Puntr and Klymb.
             </p>

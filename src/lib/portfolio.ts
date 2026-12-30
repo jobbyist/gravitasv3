@@ -82,6 +82,27 @@ export const portfolio: PortfolioProject[] = [
     capabilities: ["Digital commerce", "Customer accounts", "Admin and POS", "Payments"],
   },
   {
+    slug: "broke-park",
+    name: "Broke Park",
+    category: "Studio / Animated series",
+    ownership: "venture",
+    status: "in-development",
+    summary:
+      "Gravitas Studio’s animated series. Original characters, worlds and episodes produced as in-house media IP.",
+    capabilities: ["Animated series", "Original IP", "Studio production"],
+  },
+  {
+    slug: "mindflo",
+    name: "MindFlo",
+    category: "Studio / Flotjie’s Collection",
+    ownership: "venture",
+    status: "in-development",
+    summary:
+      "Home of Flotjie’s Collection: AI micro-series, self-published books and audio narration, including Before I Knew My Name, Volume 1.",
+    capabilities: ["AI micro-series", "Self-published books", "Audio narration"],
+    url: "https://www.amazon.com/Before-Knew-My-Name-Flotjie-ebook/dp/B0HJXW93ZV",
+  },
+  {
     slug: "monogamy",
     name: "Monogamy",
     category: "Lifestyle Technology",

@@ -19,7 +19,8 @@ Status key: ✅ done · 🟡 partial · ⬜ not started · 👤 needs Michael
 - 👤 Confirm LOUDMOUF™ is presented as a client project, and approved URLs for LOUDMOUF™ and Cannaplug
 
 ## Prompt 02 — Studio
-- 🟡 Studio overview with seven service categories
+- ✅ Studio overview re-scoped as the media, content and visuals engine (Broke Park, MindFlo, high-fidelity visuals)
+- ✅ Former Studio services 01–06 moved to Origin & Client Digital Systems
 - ⬜ Individual service pages, multi-step enquiry, consultation booking, lead admin
 
 ## Prompt 03 — Portfolio
@@ -31,7 +32,7 @@ Status key: ✅ done · 🟡 partial · ⬜ not started · 👤 needs Michael
 - ⬜ Categories/tags pages, editor, scheduling, podcast, RSS, automated newsroom
 
 ## Prompt 05 — Gemini assistant & Origin
-- 🟡 Origin coming-soon page and feature flag
+- 🟡 Origin coming-soon page, now covering the AI coding tool, products and Client Digital Systems
 - ⬜ Assistant
 
 ## Prompt 06 — Admin control centre

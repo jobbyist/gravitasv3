@@ -35,15 +35,17 @@ export function SiteFooter() {
                   {item.label}
                 </Link>
               ))}
-              {ecosystemNav.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {ecosystemNav
+                .filter((item) => !primaryNav.some((link) => link.to === item.to))
+                .map((item) => (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
             </nav>
             <nav className="flex flex-col gap-2.5" aria-label="Company">
               <p className="eyebrow mb-1">Company</p>
