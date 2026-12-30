@@ -15,6 +15,7 @@ export interface StudioIp {
   summary: string;
   points: string[];
   url?: string;
+  linkLabel?: string;
 }
 
 export const studioIp: StudioIp[] = [
@@ -36,6 +37,7 @@ export const studioIp: StudioIp[] = [
       "MindFlo is the home of Flotjie’s Collection: AI micro-series, self-published books and audio narration.",
     points: ["AI micro-series", "Self-published books", "Audio narration"],
     url: "https://www.amazon.com/Before-Knew-My-Name-Flotjie-ebook/dp/B0HJXW93ZV",
+    linkLabel: "Before I Knew My Name, Volume 1",
   },
 ];
 
@@ -90,5 +92,11 @@ export const originCodingTool = {
   status: "coming-soon" as const,
   launch: "Coming January 2027",
   summary:
-    "An arena.ai-style AI coding tool from Gravitas. Describe what you want to build, work with frontier models in one workspace, and ship websites and apps. Origin isn’t available yet; we’ll announce it on Dispatch when there’s something real to try.",
+    "An arena.ai-style AI coding tool from Gravitas. Describe what you want to build, work with frontier models in one workspace, and ship websites and apps. The coding tool isn’t available yet; we’ll announce it on Dispatch when there’s something real to try.",
+} as const;
+
+export const originPage = {
+  lede: "Origin is the umbrella for our AI-powered products and Client Digital Systems. The arena.ai-style coding tool arrives January 2027. Client systems are available now.",
+  description:
+    "ORIGIN is Gravitas’s umbrella for AI-powered products and Client Digital Systems, plus an upcoming arena.ai-style AI coding tool arriving January 2027.",
 } as const;

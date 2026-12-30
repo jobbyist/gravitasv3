@@ -43,8 +43,8 @@ function AboutPage() {
               Gravitas runs three kinds of work under one roof.{" "}
               <strong className="text-foreground">Studio</strong> is our AI content, media and
               visual production engine, including Broke Park and MindFlo.{" "}
-              <strong className="text-foreground">Origin</strong> is our upcoming AI coding tool and
-              the umbrella for AI-powered products and Client Digital Systems. Our{" "}
+              <strong className="text-foreground">Origin</strong> is the umbrella for AI-powered
+              products and Client Digital Systems, plus our upcoming AI coding tool. Our{" "}
               <strong className="text-foreground">ventures</strong> are products we own and operate
               ourselves, including SkinLabs®, Puntr and Klymb.
             </p>

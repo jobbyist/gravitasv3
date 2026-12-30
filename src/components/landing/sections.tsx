@@ -126,7 +126,7 @@ const offerings = [
     icon: SparklesIcon,
     title: "Origin",
     to: "/origin" as const,
-    desc: "Our upcoming arena.ai-style AI coding tool, and the umbrella for AI-powered products and Client Digital Systems.",
+    desc: "The umbrella for AI-powered products and Client Digital Systems, plus an upcoming arena.ai-style coding tool.",
   },
   {
     icon: CodeIcon,
@@ -347,28 +347,34 @@ export function EcosystemSection() {
       title: "Community",
       to: "/community" as const,
       desc: "A place for founders, builders, clients and collaborators to share what’s working.",
+      badge: { status: "coming-soon" as const, label: "January 2027" },
+      dashed: true,
     },
     {
       icon: CodeIcon,
       title: "Origin",
       to: "/origin" as const,
-      desc: "An arena.ai-style AI coding tool, plus the umbrella for our AI products and Client Digital Systems.",
+      desc: "Client Digital Systems and AI products are open now. The arena.ai-style coding tool arrives January 2027.",
+      badge: { status: "in-development" as const, label: "Coding tool · January 2027" },
+      dashed: false,
     },
   ];
   return (
     <section id="ecosystem" className="scroll-mt-20 py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <SectionIntro eyebrow="Upcoming ecosystem" title="Coming January 2027." />
+        <SectionIntro eyebrow="Ecosystem" title="Open now, and arriving January 2027." />
         <div className="grid gap-4 md:grid-cols-2">
           {items.map((i) => (
             <Link
               key={i.title}
               to={i.to}
-              className="group rounded-lg border border-dashed border-border p-6 transition-colors hover:border-foreground/40"
+              className={`group rounded-lg border p-6 transition-colors hover:border-foreground/40 ${
+                i.dashed ? "border-dashed border-border" : "border-border bg-card"
+              }`}
             >
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-3">
                 <i.icon className="text-2xl text-muted-foreground" />
-                <StatusBadge status="coming-soon" label="January 2027" />
+                <StatusBadge status={i.badge.status} label={i.badge.label} />
               </div>
               <h3 className="mt-5 font-display text-2xl font-semibold">{i.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{i.desc}</p>

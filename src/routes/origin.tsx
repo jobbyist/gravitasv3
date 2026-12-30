@@ -4,7 +4,7 @@ import { Logo } from "@/components/brand/logo";
 import { ArrowRightIcon } from "@/components/landing/icons";
 import { PageHero, PageShell, Section, buttonStyles } from "@/components/site/page-shell";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { clientDigitalSystems, originCodingTool } from "@/lib/architecture";
+import { clientDigitalSystems, originCodingTool, originPage } from "@/lib/architecture";
 import { brandAssets } from "@/lib/brand-assets";
 import { portfolio } from "@/lib/portfolio";
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
@@ -14,8 +14,7 @@ export const Route = createFileRoute("/origin")({
   head: () =>
     pageHead({
       title: "Origin",
-      description:
-        "ORIGIN is Gravitas’s upcoming arena.ai-style AI coding tool, and the umbrella for our AI-powered products and Client Digital Systems. Coming January 2027.",
+      description: originPage.description,
       path: "/origin",
       jsonLd: [
         breadcrumbJsonLd([
@@ -34,18 +33,17 @@ function OriginPage() {
     <PageShell>
       <PageHero
         eyebrow="Origin"
-        status="coming-soon"
         title="ORIGIN"
-        lede={originCodingTool.summary}
+        lede={originPage.lede}
         mark={<Logo className="text-sm" />}
       >
-        <Link to="/dispatch" className={buttonStyles.primary}>
-          Follow on Dispatch
+        <Link to="/contact" className={buttonStyles.primary}>
+          Start a Project
           <ArrowRightIcon />
         </Link>
-        <Link to="/studio" className={buttonStyles.secondary}>
-          Gravitas Studio
-        </Link>
+        <a href="#client-digital-systems" className={buttonStyles.secondary}>
+          Client Digital Systems
+        </a>
       </PageHero>
 
       <Section eyebrow="AI coding tool" title="Prompt, compare, ship.">
@@ -55,9 +53,12 @@ function OriginPage() {
               <StatusBadge status="coming-soon" label={originCodingTool.launch} />
             </div>
             <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-              Origin is being built as an arena.ai-style coding environment: one place to brief
-              frontier models, generate working software, and iterate until the product is real. It
-              packages how Gravitas already ships with a small team.
+              {originCodingTool.summary}
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              The coding environment is being built as one place to brief frontier models, generate
+              working software, and iterate until the product is real. It packages how Gravitas
+              already ships with a small team.
             </p>
             <p className="mt-4 text-sm text-muted-foreground">{brand.invitation}</p>
           </article>

@@ -71,7 +71,7 @@ function StudioPage() {
                   rel="noopener noreferrer"
                   className="mt-5 inline-block text-sm text-foreground underline-offset-4 hover:underline"
                 >
-                  Before I Knew My Name, Volume 1 ↗
+                  {item.linkLabel ?? item.name} ↗
                 </a>
               ) : null}
             </article>

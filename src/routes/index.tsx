@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
     pageHead({
       title: "GRAVITAS.WTF | An AI-First Venture Studio",
       description:
-        "Gravitas is an AI-first venture studio. Studio produces media, content and visuals. Origin is our upcoming AI coding tool and the home of Client Digital Systems.",
+        "Gravitas is an AI-first venture studio. Studio produces media, content and visuals. Origin is the home of Client Digital Systems and our upcoming AI coding tool.",
       path: "/",
       jsonLd: [organizationJsonLd],
     }),

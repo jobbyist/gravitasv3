@@ -23,18 +23,21 @@ describe("Studio / Origin architecture", () => {
     expect(clientDigitalSystems).toHaveLength(6);
     expect(clientDigitalSystems.map((s) => s.number)).toEqual(["01", "02", "03", "04", "05", "06"]);
     const origin = readFileSync(path.resolve(root, "src/routes/origin.tsx"), "utf8");
+    const architecture = readFileSync(path.resolve(root, "src/lib/architecture.ts"), "utf8");
     expect(origin).toMatch(/Client Digital Systems/);
-    expect(origin).toMatch(/arena\.ai-style/);
+    expect(architecture).toMatch(/arena\.ai-style/);
+    expect(origin).toContain("clientDigitalSystems");
+    const hero = origin.slice(origin.indexOf("<PageHero"), origin.indexOf("</PageHero>"));
+    expect(hero).not.toContain('status="coming-soon"');
     for (const service of clientDigitalSystems) {
-      expect(origin).toContain("clientDigitalSystems");
-      expect(service.title.length).toBeGreaterThan(0);
+      expect(architecture).toContain(service.title);
     }
   });
 
   it("lists Origin in primary navigation and keeps Studio IP in the portfolio", () => {
     expect(primaryNav.map((item) => item.to)).toContain("/origin");
     expect(primaryNav.map((item) => item.to)).toContain("/studio");
-    expect(ecosystemNav.some((item) => item.to === "/origin")).toBe(true);
+    expect(ecosystemNav.map((item) => item.to)).toEqual(["/community"]);
     expect(portfolio.some((p) => p.slug === "broke-park")).toBe(true);
     expect(portfolio.some((p) => p.slug === "mindflo")).toBe(true);
   });

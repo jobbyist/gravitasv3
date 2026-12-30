@@ -11,7 +11,7 @@ export const brand = {
   tagline: "Building what comes next. Now.",
   invitation: "Build what comes next. Now.",
   description:
-    "Gravitas is an AI-first venture studio. Studio produces media, content and visuals. Origin is our upcoming AI coding tool and the home of our AI products and Client Digital Systems.",
+    "Gravitas is an AI-first venture studio. Studio produces media, content and visuals. Origin is the home of our AI products and Client Digital Systems, and our upcoming AI coding tool.",
 } as const;
 
 export const company = {
@@ -51,12 +51,6 @@ export const ecosystemNav = [
     to: "/community",
     note: "Coming January 2027",
     description: "A place for builders, clients and collaborators.",
-  },
-  {
-    label: "Origin",
-    to: "/origin",
-    note: "Coming January 2027",
-    description: "AI coding tool, products and Client Digital Systems.",
   },
 ] as const;
 
